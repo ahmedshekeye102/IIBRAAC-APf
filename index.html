@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c32">
+  <meta name="description" content="IIBRAAC - Qorshee oo kaydi alaabta aad suuqa ka iibsanayso.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>IIBRAAC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark">🛒</div>
+      <div class="brand-copy">
+        <p class="eyebrow">QORSHAHA WADA IIBSIGA</p>
+        <h1>IIBRAAC</h1>
+        <p class="sub">Qor alaabta aad rabto, kadibna calaamadee markaad soo iibsato.</p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Beddel muuqaalka">🌙 <span>Dark</span></button>
+    </header>
+
+    <section class="summary">
+      <div><span class="summary-label">Alaabta guud</span><strong id="totalItems">0</strong></div>
+      <div><span class="summary-label">La iibsaday</span><strong id="boughtItems">0</strong></div>
+      <div><span class="summary-label">Qiyaasta lacagta</span><strong id="totalCost">$0.00</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>➕ Ku dar alaab cusub</h2>
+      <form id="itemForm">
+        <label for="itemName">Magaca alaabta</label>
+        <input id="itemName" type="text" placeholder="Tusaale: Bariis, sonkor..." maxlength="60" required>
+        <div class="form-row">
+          <div>
+            <label for="currency">Dooro lacagta</label>
+            <select id="currency">
+              <option value="USD">Doollar ($)</option>
+              <option value="SOS">Shilin Soomaali (Sh.So)</option>
+            </select>
+          </div>
+          <div>
+            <label for="itemQty">Tirada</label>
+            <input id="itemQty" type="number" min="1" step="1" value="1" required>
+          </div>
+          <div>
+            <label for="itemPrice">Qiimaha alaabta</label>
+            <input id="itemPrice" type="number" min="0" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+        <button class="add-btn" type="submit">Ku dar liiska</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-heading">
+        <div>
+          <h2>Liiska wax iibsiga</h2>
+          <p id="listHint">Alaabta aad ku dartay ayaa halkan ka muuqanaysa.</p>
+        </div>
+        <button id="clearBought" class="text-btn" type="button">Ka saar kuwa la iibsaday</button>
+      </div>
+      <div id="itemsList" class="items-list"></div>
+      <div id="emptyState" class="empty">
+        <span>🧺</span>
+        <strong>Liiskaagu weli waa madhan yahay</strong>
+        <p>Ku dar alaabta aad rabto inaad suuqa ka soo iibsato.</p>
+      </div>
+    </section>
+
+    <footer>
+      Liiskaaga si toos ah ayuu ugu kaydsamayaa qalabkan. Internet looma baahna.
+      <strong>Developed by Ahmed Shekeye</strong>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body>
+</html>
